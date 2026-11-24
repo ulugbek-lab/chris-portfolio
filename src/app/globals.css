@@ -1,0 +1,419 @@
+@import "tailwindcss";
+:root {
+  --background: #0b0c10;
+  --foreground: #f8fafc;
+  --surface: #15161d;
+  --muted: #9ca3af;
+  --accent: #8b5cf6;
+  --secondary: #6366f1;
+  --border: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+::selection {
+  background: #8b5cf64d;
+  color: #fff;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 5px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.container-shell {
+  width: 100%;
+  max-width: 1264px;
+  padding-inline: 32px;
+  margin-inline: auto;
+}
+.nav-link {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.nav-link:hover {
+  color: #fff;
+}
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.button-primary {
+  background: linear-gradient(115deg, #8b5cf6, #7154df);
+  box-shadow: 0 4px 20px #8b5cf61a;
+}
+.button-primary:hover {
+  transform: translateY(-2px);
+  background: #9064f7;
+}
+.button-secondary {
+  background: #151b2b66;
+  border-color: #ffffff14;
+  color: #d5d7e0;
+}
+.button-secondary:not(:disabled):hover {
+  background: #1d2436;
+  border-color: #8b5cf666;
+}
+.button-secondary:disabled {
+  color: #a4a7b5;
+}
+.button-small {
+  min-height: 38px;
+  padding-inline: 14px;
+  font-size: 0.8rem;
+  border-radius: 9px;
+}
+.social-link {
+  display: inline-flex;
+  padding: 5px;
+  color: #a4a7b5;
+}
+.social-link:not(:disabled):hover {
+  color: #c4b5fd;
+  transform: translateY(-2px);
+}
+.hero-grid {
+  min-height: 680px;
+}
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 76% 40%, #6846b514, transparent 49%),
+    radial-gradient(ellipse at 8% 0%, #6366f109, transparent 46%);
+}
+.hero-title {
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.gradient-text {
+  background: linear-gradient(100deg, #b49aff 5%, #9b76ee 55%, #818cf8);
+  background-clip: text;
+  color: transparent;
+}
+.dashboard-wrap {
+  min-width: 0;
+  padding: 18px 0 35px 10px;
+}
+.dashboard-scene {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.dashboard-scene::before {
+  content: "";
+  position: absolute;
+  inset: 8% -8%;
+  background: radial-gradient(ellipse, #8b5cf620, transparent 68%);
+  filter: blur(24px);
+  z-index: -1;
+}
+.dashboard-window {
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #171d2e, #101521);
+  box-shadow: 0 32px 70px #0005;
+  transform: perspective(1400px) rotateY(-5deg) rotateX(2deg);
+}
+.window-bar {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--border);
+  color: #7d859a;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+}
+.window-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #475067;
+}
+.window-bar i:first-child {
+  background: #8970bb;
+}
+.dashboard-body {
+  display: flex;
+}
+.dashboard-sidebar {
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px 8px;
+  border-right: 1px solid var(--border);
+  color: #6f788e;
+}
+.sidebar-item {
+  padding: 8px;
+  border-radius: 7px;
+}
+.sidebar-item.selected {
+  color: #bca1ff;
+  background: #8b5cf61c;
+}
+.dashboard-content {
+  padding: 23px 20px 24px;
+  min-width: 0;
+  flex: 1;
+}
+.dashboard-eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: #9299ad;
+}
+.avatar {
+  padding: 8px;
+  background: #8b5cf615;
+  border: 1px solid #8b5cf62b;
+  border-radius: 10px;
+  color: #b49aff;
+}
+.chart-card {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  background: #151b2b88;
+}
+.chart-grid {
+  height: 110px;
+  margin-block: 15px 10px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 26px,
+    #ffffff06 27px,
+    #ffffff06 28px
+  );
+}
+.chart-grid svg {
+  width: 100%;
+  height: 100%;
+}
+.code-card {
+  margin-top: 13px;
+  background: #0e1320;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  color: #c2c9d9;
+}
+.code-cursor {
+  display: inline-block;
+  width: 5px;
+  height: 12px;
+  margin-left: 7px;
+  vertical-align: middle;
+  background: #a78bfa;
+}
+.tech-chip {
+  padding: 5px 9px;
+  border: 1px solid #ffffff0a;
+  border-radius: 5px;
+  background: #ffffff03;
+  color: #a3abc0;
+  font-size: 10px;
+}
+.floating-card {
+  position: absolute;
+  bottom: -27px;
+  right: -12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  background: #191e30;
+  box-shadow: 0 16px 40px #0004;
+}
+.floating-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: #8b5cf620;
+  color: #b99bf8;
+  border-radius: 9px;
+}
+.placeholder-section {
+  scroll-margin-top: 100px;
+}
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 20px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--accent);
+}
+.skip-link:focus {
+  top: 12px;
+}
+@media (max-width: 1023px) {
+  .hero-grid {
+    gap: 44px;
+  }
+  .dashboard-wrap {
+    padding-left: 0;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+  }
+}
+@media (max-width: 639px) {
+  .container-shell {
+    padding-inline: 20px;
+  }
+  .hero-grid {
+    padding-block: 56px 72px;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+  .dashboard-content {
+    padding: 18px 12px;
+  }
+  .dashboard-sidebar {
+    flex-basis: 40px;
+    padding-inline: 3px;
+  }
+  .floating-card {
+    right: 8px;
+    gap: 8px;
+    padding: 12px;
+    max-width: calc(100% - 16px);
+  }
+  .dashboard-window {
+    transform: none;
+  }
+  .chart-card {
+    padding: 10px;
+  }
+  .code-lines {
+    font-size: 9px;
+  }
+  .placeholder-section p {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Keep grid children and decorative UI within the centered content area. */
+.hero-grid > * {
+  min-width: 0;
+}
+.hero {
+  overflow: clip;
+}
+.button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.button svg,
+.social-link svg {
+  flex-shrink: 0;
+}
+.dashboard-wrap {
+  padding-right: 16px;
+}
+.code-lines {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1023px) {
+  .hero-grid {
+    min-height: auto;
+  }
+  .dashboard-wrap {
+    padding-right: 0;
+  }
+}
+@media (max-width: 639px) {
+  .hero-grid {
+    gap: 36px;
+  }
+  .hero-grid .button {
+    flex: 1 1 auto;
+  }
+  .dashboard-wrap {
+    padding-bottom: 35px;
+  }
+  .placeholder-section {
+    flex-wrap: wrap;
+  }
+}
+/* Keep the dashboard caption in flow so it never covers the technology chips. */
+.floating-card {
+  position: relative;
+  inset: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 0 auto;
+}
+.dashboard-wrap {
+  padding-bottom: 0;
+}
+
+/* A quiet raster-like texture, without decorative assets or moving particles. */
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .025; background-image: radial-gradient(#b6b8c1 .5px,transparent .5px); background-size: 4px 4px; }
+html { scroll-padding-top: 110px; }
+.button-primary { background: #8b5cf6; box-shadow: none; }
+/* System Korean fonts preserve privacy and avoid additional font downloads. */
+html[lang='ko'] body {font-family:var(--font-geist-sans),'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;}
+html[lang='ko'] p {line-height:1.9;}
+.not-found {padding-block:160px;}.not-found h1{font-size:2.5rem;font-weight:700;}.not-found p{margin-block:24px;color:var(--muted);}.not-found a{color:#b59ae6;}

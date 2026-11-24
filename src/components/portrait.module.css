@@ -1,0 +1,14 @@
+.scene { position: relative; isolation: isolate; width: 100%; max-width: 440px; margin: 0; padding: 18px; border: 1px solid #ffffff12; border-radius: 20px; background: linear-gradient(145deg,#1d2133,#101522); box-shadow: 0 24px 60px #0003; }
+.scene::before { content: ''; position: absolute; inset: 6% -8%; z-index: -1; background: radial-gradient(ellipse,#8b5cf61b,transparent 70%); filter: blur(28px); }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 16px; color: #b2a5ca; }.topline span { font-family: var(--font-geist-mono),monospace; font-size: .5625rem; letter-spacing: .07em; }
+.frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: #f6f5f8; border: 1px solid #ffffff24; }
+.image { object-fit: cover; }
+.missing { background: radial-gradient(ellipse at 50% 20%,#8b5cf610,transparent 70%),#151a29; border-color: #ffffff0d; }
+.unavailable { display: flex; height: 100%; padding: 32px; flex-direction: column; align-items: flex-start; justify-content: center; }.unavailable > span { font-size: .625rem; letter-spacing: .15em; color: #9f8abd; }.unavailable p { margin-top: 15px; font-size: 1.4rem; letter-spacing: -.03em; }.unavailable small { margin-top: 12px; max-width: 230px; font-size: .8125rem; line-height: 1.8; color: var(--muted); }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 16px; color: #c2b8d4; font-size: .6875rem; }
+.accent { position: absolute; right: 28px; bottom: -16px; padding: 8px 12px; border: 1px solid #8b5cf62b; border-radius: 6px; background: #1a2032; font-family: var(--font-geist-mono),monospace; font-size: .5625rem; letter-spacing: .1em; color: #b7a2dc; }
+@media(max-width:639px) { .scene { padding: 14px; }.topline span { font-size: .5rem; }.caption { font-size: .625rem; }.accent { right: 20px; } }
+.scene { transform-style: preserve-3d; border-color: #a58ad52b; }
+.scene::before { display: none; }
+.glow { position: absolute; inset: -24px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 65% 45%,#8b5cf633,transparent 68%); filter: blur(25px); }
+@media (prefers-reduced-motion: reduce) { .scene { transform: none !important; } }

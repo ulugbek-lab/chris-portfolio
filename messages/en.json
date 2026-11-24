@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "title": "Ulugbek Toshtemirov (Chris) | Full-Stack & Applied AI Engineer",
+    "description": "Ulugbek Toshtemirov (Chris), a full-stack developer and applied AI engineer in Seoul. Scalable web applications, reliable backend systems, and practical AI solutions."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "homeLabel": "Ulugbek Toshtemirov home",
+    "language": "Select language",
+    "switchEn": "Switch to English",
+    "switchKo": "한국어로 전환"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "resume": "Resume",
+    "portfolio": "Portfolio",
+    "downloadResume": "Download Resume",
+    "downloadPortfolio": "Download Portfolio",
+    "viewProjects": "View Projects",
+    "contact": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "documents": "Documents",
+    "unavailable": "Not yet available",
+    "unavailableHint": "This document has not been provided yet.",
+    "newTab": "opens in a new tab",
+    "back": "Back to top",
+    "rights": "All rights reserved.",
+    "copy": "Copy KakaoTalk ID",
+    "copied": "ID copied",
+    "copyFailed": "Select the ID to copy it.",
+    "contactEmail": "Contact by email",
+    "portraitAlt": "Ulugbek Toshtemirov (Chris) working on a laptop in a café",
+    "portraitUnavailable": "Portrait unavailable.",
+    "portraitHint": "The photograph could not be loaded."
+  },
+  "hero": {
+    "eyebrow": "FULL-STACK ENGINEERING · APPLIED AI",
+    "quote": [
+      "I build systems that work,",
+      "experiences that matter,",
+      "and intelligence that makes a difference."
+    ],
+    "role": "Full-Stack Developer & Applied AI Engineer",
+    "description": "I design and develop scalable web applications, reliable backend systems, and practical AI solutions — connecting thoughtful product experiences with robust engineering.",
+    "note": "Product thinking. End-to-end engineering."
+  },
+  "portrait": {
+    "top": "INTERFACE / SYSTEM / INTELLIGENCE",
+    "left": "Full-stack perspective.",
+    "right": "Applied intelligence.",
+    "accent": "DESIGN → BUILD → REFINE"
+  },
+  "marquee": {
+    "label": "ENGINEERING, PUT INTO PRACTICE",
+    "aria": "Technologies used in my projects",
+    "focus": "Scrolling technology list; focus to pause"
+  },
+  "about": {
+    "heading": "ABOUT ME",
+    "intro": "I build software that connects thoughtful user experiences with reliable backend systems and practical artificial intelligence. From full-stack applications to computer vision and document retrieval, I turn complex technical ideas into useful products.",
+    "university": "Dong-A University",
+    "stats": [
+      "Years of Experience",
+      "Live Projects Shipped",
+      "Tools & Technologies",
+      "AI Projects"
+    ]
+  },
+  "services": {
+    "heading": "SERVICES",
+    "intro": "Three disciplines. One connected product experience.",
+    "footnote": "Tools used across my professional work and project portfolio.",
+    "rows": [
+      {
+        "title": "FULL-STACK DEVELOPMENT",
+        "description": "End-to-end application engineering, from a considered product interface to the APIs and data behind it. My project work connects modern frontend development, authentication, database-backed workflows, and deployment."
+      },
+      {
+        "title": "BACKEND ARCHITECTURE",
+        "description": "Clear API contracts, persistent data, and explicit application boundaries. I build services with validated inputs, authentication and review workflows, and maintainable data flows across SQL and document databases."
+      },
+      {
+        "title": "APPLIED AI ENGINEERING",
+        "description": "Computer vision and retrieval-augmented generation, connected to usable software. From PPE detection and waste classification to embeddings and vector search, the focus is on making model outputs inspectable and useful."
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "SELECTED WORK / ENGINEERING STORIES",
+    "heading": [
+      "From problem",
+      "to working product."
+    ],
+    "intro": "A selection of my work across full-stack development, computer vision, and AI engineering. The decisions behind the interface, alongside the software itself.",
+    "flagship": "FLAGSHIP",
+    "challenge": "Technical challenge",
+    "solution": "Solution",
+    "actual": "ACTUAL APPLICATION",
+    "github": "Source Code",
+    "demo": "Live Demo",
+    "backend": "Backend source",
+    "number": "Project {number} of {total}",
+    "details": "Implementation details",
+    "technologies": "Technologies",
+    "content": {
+      "safetruckai": {
+        "category": "AI / Computer Vision / Workplace Safety",
+        "description": "A workplace safety system that connects PPE detection and temporary worker tracking to a human review workflow. Potential missing helmets and safety vests become incident records that can be filtered, inspected, and reviewed in a React dashboard.",
+        "problem": "Potential PPE issues need to become clear, reviewable incidents rather than disconnected model detections.",
+        "solution": "Connect computer vision and temporary worker tracking to a persistent incident API and a dashboard built for human review.",
+        "details": [
+          "YOLO PPE detection with ByteTrack worker tracking",
+          "FastAPI and PostgreSQL incident persistence",
+          "Filterable incident history and review status updates"
+        ],
+        "type": "Full-stack AI system",
+        "focus": "Detection → review",
+        "summary": "From model output to a reviewable safety workflow.",
+        "imageAlt": "SafeTruckAI application dashboard showing workplace PPE incident activity and review history."
+      },
+      "tripora": {
+        "category": "Full-Stack Web Application",
+        "description": "A travel platform that brings package discovery, destination filters, and trip comparison into one product experience. A Next.js interface connects to a NestJS and GraphQL backend, with agent profiles and community stories supporting exploration.",
+        "problem": "Travel discovery requires comparing destinations, departure dates, and package options in one place.",
+        "solution": "A Next.js product interface connects searchable travel packages, agent profiles, and community stories through GraphQL.",
+        "details": [
+          "Destination, date, and price filters",
+          "Apollo Client with a NestJS and MongoDB backend"
+        ],
+        "type": "Travel platform",
+        "focus": "Discovery & planning",
+        "summary": "",
+        "imageAlt": "Tripora homepage with a tropical destination and travel package search controls."
+      },
+      "claritylm": {
+        "category": "AI / LLM / RAG",
+        "description": "A practical document assistant built around an inspectable retrieval-to-generation pipeline. Uploaded documents are embedded with MiniLM and searched in Qdrant, while a TinyLlama LoRA model generates responses with source excerpts and an optional RAG toggle.",
+        "problem": "Document questions need relevant context and source passages that a reader can inspect.",
+        "solution": "Chunk and embed uploaded documents, retrieve related passages from Qdrant, and feed that context to a TinyLlama LoRA model.",
+        "details": [
+          "MiniLM document embeddings and vector search",
+          "Source excerpts and a RAG / model-only toggle"
+        ],
+        "type": "RAG application",
+        "focus": "Documents → answers",
+        "summary": "",
+        "imageAlt": "ClarityLM document intelligence interface with a knowledge base sidebar and RAG chat composer."
+      },
+      "espresso-yourself": {
+        "category": "Full-Stack Web Application",
+        "description": "A polished coffee-commerce experience connecting product discovery to cart and member order workflows. A React and Redux Toolkit interface is supported by an Express API and MongoDB persistence, with careful attention to the customer-facing experience.",
+        "problem": "A coffee storefront needs a coherent path from discovering drinks to managing a cart and orders.",
+        "solution": "A React and Redux Toolkit storefront connects product browsing and member order workflows to an Express API.",
+        "details": [
+          "Product browsing, cart, and member order management",
+          "Express services with MongoDB persistence"
+        ],
+        "type": "Commerce application",
+        "focus": "Browse → cart → orders",
+        "summary": "",
+        "imageAlt": "Espresso Yourself coffee storefront with a latte hero image and menu navigation."
+      },
+      "visualsort-ai": {
+        "category": "AI / Computer Vision",
+        "description": "A waste classification application that turns image input into a clear material prediction across six categories. MobileNetV2 inference runs through FastAPI, with a React workflow for uploads, camera capture, and browser-local prediction history.",
+        "problem": "An image classification model needs a usable input, result, and history workflow around its predictions.",
+        "solution": "Serve MobileNetV2 inference through FastAPI and surface six waste material categories in a React application.",
+        "details": [
+          "Image uploads and camera capture",
+          "Browser-local history and history-derived analytics"
+        ],
+        "type": "Computer vision app",
+        "focus": "Image → classification",
+        "summary": "",
+        "imageAlt": "VisualSort AI waste classification workspace with example material images and an upload panel."
+      }
+    }
+  },
+  "experience": {
+    "eyebrow": "WORK HISTORY",
+    "heading": [
+      "WHERE I’VE",
+      "BEEN BUILDING"
+    ],
+    "present": "Present",
+    "content": {
+      "furong-uptech": {
+        "title": "Full-Stack Developer & AI Engineer",
+        "summary": "Full-stack application engineering spanning API reliability, computer-vision inference, and retrieval-augmented language-model workflows.",
+        "responsibilities": [
+          {
+            "title": "API performance optimization",
+            "points": [
+              "Addressed repeated PostgreSQL and MongoDB reads and expensive GraphQL requests using Redis caching and optimized data-fetching workflows."
+            ]
+          },
+          {
+            "title": "Traffic & full-stack reliability",
+            "points": [
+              "Implemented Redis-backed rate limiting and standardized NestJS / GraphQL API responses.",
+              "Aligned Next.js loading and error states with backend behavior to keep application feedback consistent."
+            ]
+          },
+          {
+            "title": "AI inference integration",
+            "points": [
+              "Developed Python, PyTorch, and OpenCV workflows that connected computer-vision processing and inference outputs to application functionality."
+            ]
+          },
+          {
+            "title": "LLM & RAG engineering",
+            "points": [
+              "Implemented embeddings, vector retrieval, and language-model workflows.",
+              "Worked with TinyLlama fine-tuning using LoRA / PEFT and compared generated outputs against a baseline."
+            ]
+          },
+          {
+            "title": "Deployment & security",
+            "points": [
+              "Used Docker, JWT / session authentication, Multer, and Cloudinary for deployment and secure application file handling."
+            ]
+          }
+        ]
+      },
+      "nextbrain": {
+        "title": "Frontend Developer",
+        "summary": "Frontend application development focused on reusable component architecture, predictable shared state, and reliable API integration.",
+        "responsibilities": [
+          {
+            "title": "Frontend performance",
+            "points": [
+              "Optimized React Query and Apollo Client request patterns and state updates to reduce repeated fetching and unnecessary component rendering."
+            ]
+          },
+          {
+            "title": "Component architecture",
+            "points": [
+              "Built reusable React, Next.js, and TypeScript components with Tailwind CSS and Material UI, focusing on consistency and maintainable architecture."
+            ]
+          },
+          {
+            "title": "State management",
+            "points": [
+              "Reorganized Redux and Context API shared state to address inconsistent information across application screens."
+            ]
+          },
+          {
+            "title": "API integration",
+            "points": [
+              "Implemented search, filters, pagination, and forms using Axios, React Query, and Apollo Client.",
+              "Collaborated with backend developers to diagnose REST / GraphQL response issues and asynchronous rendering problems."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "GET IN TOUCH",
+    "heading": [
+      "LET’S BUILD",
+      "SOMETHING GREAT."
+    ],
+    "invitation": "A software engineering opportunity, an AI application, or a product worth building. Let’s start a conversation.",
+    "direct": "DIRECT CONTACT",
+    "social": "FIND ME ONLINE",
+    "location": "Seoul, South Korea",
+    "timezone": "KST · UTC+9",
+    "final": [
+      "YOUR NEXT IDEA.",
+      "BUILT WITH PURPOSE."
+    ],
+    "cta": "Contact Me"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested is not available.",
+    "back": "Return home"
+  },
+  "technologyConcepts": {
+    "rag": "RAG / embeddings",
+    "llm": "LLM integration"
+  }
+}

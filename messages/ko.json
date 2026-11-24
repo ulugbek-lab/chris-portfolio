@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "title": "Ulugbek Toshtemirov (Chris) | 풀스택 개발자 · 응용 AI 엔지니어",
+    "description": "서울에서 활동하는 풀스택 개발자이자 응용 AI 엔지니어 Ulugbek Toshtemirov(Chris)의 포트폴리오입니다. 확장 가능한 웹 서비스, 안정적인 백엔드, 실용적인 AI 솔루션을 소개합니다."
+  },
+  "nav": {
+    "home": "홈",
+    "about": "소개",
+    "services": "전문 분야",
+    "projects": "프로젝트",
+    "experience": "경력",
+    "contact": "연락처",
+    "main": "주요 탐색 메뉴",
+    "mobile": "모바일 탐색 메뉴",
+    "open": "탐색 메뉴 열기",
+    "close": "탐색 메뉴 닫기",
+    "homeLabel": "Ulugbek Toshtemirov 홈",
+    "language": "언어 선택",
+    "switchEn": "Switch to English",
+    "switchKo": "한국어로 전환"
+  },
+  "common": {
+    "skip": "본문으로 바로가기",
+    "resume": "이력서",
+    "portfolio": "포트폴리오",
+    "downloadResume": "이력서 다운로드",
+    "downloadPortfolio": "포트폴리오 다운로드",
+    "viewProjects": "프로젝트 보기",
+    "contact": "연락하기",
+    "email": "이메일",
+    "phone": "전화",
+    "location": "위치",
+    "documents": "지원 서류",
+    "unavailable": "준비 중",
+    "unavailableHint": "아직 등록되지 않은 문서입니다.",
+    "newTab": "새 탭에서 열림",
+    "back": "맨 위로",
+    "rights": "모든 권리 보유.",
+    "copy": "카카오톡 ID 복사",
+    "copied": "ID를 복사했습니다",
+    "copyFailed": "ID를 선택하여 복사해 주세요.",
+    "contactEmail": "이메일로 연락하기",
+    "portraitAlt": "카페에서 노트북으로 작업하는 Ulugbek Toshtemirov(Chris)",
+    "portraitUnavailable": "사진을 표시할 수 없습니다.",
+    "portraitHint": "사진을 불러오지 못했습니다."
+  },
+  "hero": {
+    "eyebrow": "풀스택 개발 · 응용 AI",
+    "quote": [
+      "안정적인 시스템을 만들고,",
+      "의미 있는 사용자 경험을 설계하며,",
+      "AI로 새로운 가치를 창출합니다."
+    ],
+    "role": "풀스택 개발자 · 응용 AI 엔지니어",
+    "description": "확장 가능한 웹 애플리케이션과 안정적인 백엔드 시스템을 구축하고, 컴퓨터 비전 및 AI 기술을 실제 서비스에 적용하는 개발자입니다.",
+    "note": "제품을 이해하고, 설계부터 구현까지 연결합니다."
+  },
+  "portrait": {
+    "top": "인터페이스 / 시스템 / 인텔리전스",
+    "left": "서비스 전반을 아우르는 시각.",
+    "right": "실용적인 AI 기술.",
+    "accent": "설계 → 구현 → 개선"
+  },
+  "marquee": {
+    "label": "기술을 실제 서비스로 연결합니다",
+    "aria": "프로젝트에 활용한 기술",
+    "focus": "기술 목록: 포커스를 두면 자동 이동이 멈춥니다"
+  },
+  "about": {
+    "heading": "개발자 소개",
+    "intro": "세심한 사용자 경험과 안정적인 백엔드, 실용적인 AI를 연결하는 소프트웨어를 만듭니다. 풀스택 애플리케이션부터 컴퓨터 비전과 문서 검색까지, 복잡한 기술을 사용자가 활용할 수 있는 제품으로 구현합니다.",
+    "university": "동아대학교",
+    "stats": [
+      "개발 경력",
+      "출시한 프로젝트",
+      "활용 기술 및 도구",
+      "AI 프로젝트"
+    ]
+  },
+  "services": {
+    "heading": "전문 분야",
+    "intro": "세 가지 전문성을 하나의 제품 경험으로 연결합니다.",
+    "footnote": "실무 및 프로젝트에서 활용한 기술입니다.",
+    "rows": [
+      {
+        "title": "풀스택 개발",
+        "description": "사용자 인터페이스부터 API와 데이터 처리까지, 서비스 전반을 설계하고 구현합니다. 프런트엔드 개발과 인증, 데이터베이스 기반 기능, 배포를 연결하여 일관된 제품 경험을 만듭니다."
+      },
+      {
+        "title": "백엔드 아키텍처",
+        "description": "명확한 API 규약과 데이터 영속성, 역할이 분리된 구조를 바탕으로 백엔드를 구축합니다. 입력 검증과 인증, 검토 워크플로를 구현하고 SQL 및 문서형 데이터베이스의 데이터 흐름을 유지보수하기 쉽게 설계합니다."
+      },
+      {
+        "title": "응용 AI 엔지니어링",
+        "description": "컴퓨터 비전과 검색 증강 생성(RAG)을 실제로 사용할 수 있는 서비스에 연결합니다. 개인보호구 탐지와 폐기물 분류부터 임베딩과 벡터 검색까지, 모델의 출력을 확인하고 활용할 수 있는 기능으로 구현합니다."
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "주요 프로젝트 / 엔지니어링 과정",
+    "heading": [
+      "기술적 과제를",
+      "작동하는 제품으로."
+    ],
+    "intro": "풀스택 개발, 컴퓨터 비전, AI 엔지니어링 프로젝트를 소개합니다. 실제 서비스 화면과 함께 문제를 해결하기 위한 설계와 구현 과정을 담았습니다.",
+    "flagship": "대표 프로젝트",
+    "challenge": "기술적 과제",
+    "solution": "해결 방법",
+    "actual": "실제 애플리케이션 화면",
+    "github": "소스 코드",
+    "demo": "라이브 데모",
+    "backend": "백엔드 소스",
+    "number": "프로젝트 {number} / {total}",
+    "details": "주요 구현 내용",
+    "technologies": "사용 기술",
+    "content": {
+      "safetruckai": {
+        "category": "AI / 컴퓨터 비전 / 작업장 안전",
+        "description": "개인보호구 탐지와 작업자 임시 추적을 담당자의 검토 절차에 연결한 작업장 안전 시스템입니다. 안전모·안전조끼 미착용 의심 상황을 기록하고 React 대시보드에서 검색, 확인, 검토할 수 있도록 구현했습니다.",
+        "problem": "개별 모델 탐지 결과를 담당자가 이해하고 검토할 수 있는 명확한 사건 기록으로 전환해야 했습니다.",
+        "solution": "컴퓨터 비전 및 작업자 임시 추적을 사건 저장 API와 연결하고, 담당자가 검토할 수 있는 대시보드를 구축했습니다.",
+        "details": [
+          "YOLO 기반 개인보호구 탐지 및 ByteTrack 작업자 추적",
+          "FastAPI와 PostgreSQL을 활용한 사건 기록 저장",
+          "필터 기반 사건 이력 조회 및 검토 상태 변경"
+        ],
+        "type": "풀스택 AI 시스템",
+        "focus": "탐지 → 검토",
+        "summary": "모델 출력을 검토 가능한 안전 관리 흐름으로 연결합니다.",
+        "imageAlt": "개인보호구 관련 사건 현황과 검토 이력을 보여주는 SafeTruckAI 대시보드"
+      },
+      "tripora": {
+        "category": "풀스택 웹 애플리케이션",
+        "description": "여행 상품 탐색, 목적지 필터, 상품 비교를 하나의 흐름으로 연결한 여행 플랫폼입니다. Next.js 화면과 NestJS·GraphQL 백엔드를 연결하고 여행사 프로필과 커뮤니티 콘텐츠를 통해 탐색 기능을 지원합니다.",
+        "problem": "여행자가 목적지와 출발일, 여행 상품을 한곳에서 비교할 수 있는 탐색 경험이 필요했습니다.",
+        "solution": "Next.js 기반 화면을 GraphQL과 연결하여 여행 상품 검색, 여행사 프로필, 커뮤니티 콘텐츠를 구현했습니다.",
+        "details": [
+          "목적지·날짜·가격별 필터",
+          "Apollo Client와 NestJS·MongoDB 백엔드 연동"
+        ],
+        "type": "여행 플랫폼",
+        "focus": "여행 탐색 및 계획",
+        "summary": "",
+        "imageAlt": "여행지 이미지와 여행 상품 검색 기능을 보여주는 Tripora 홈페이지"
+      },
+      "claritylm": {
+        "category": "AI / LLM / 검색 증강 생성",
+        "description": "문서 검색부터 답변 생성까지의 과정을 확인할 수 있는 문서 기반 AI 어시스턴트입니다. 업로드한 문서를 MiniLM으로 임베딩하고 Qdrant에서 검색한 뒤, TinyLlama LoRA 모델이 근거 발췌문과 함께 답변을 생성합니다. RAG 사용 여부를 선택할 수 있습니다.",
+        "problem": "문서에 대한 질문에 답하려면 관련 문맥을 찾아 제공하고, 사용자가 근거 원문을 확인할 수 있어야 했습니다.",
+        "solution": "문서를 분할하고 임베딩한 뒤 Qdrant에서 관련 구절을 검색하여 TinyLlama LoRA 모델의 입력 문맥으로 전달했습니다.",
+        "details": [
+          "MiniLM 문서 임베딩 및 벡터 검색",
+          "근거 발췌문 표시와 RAG·모델 단독 모드 전환"
+        ],
+        "type": "RAG 애플리케이션",
+        "focus": "문서 → 답변",
+        "summary": "",
+        "imageAlt": "지식 베이스 사이드바와 RAG 채팅 입력창이 있는 ClarityLM 문서 분석 화면"
+      },
+      "espresso-yourself": {
+        "category": "풀스택 웹 애플리케이션",
+        "description": "상품 탐색부터 장바구니와 회원 주문 관리까지 연결한 커피 커머스 애플리케이션입니다. React·Redux Toolkit 프런트엔드와 Express API, MongoDB를 연동하고 고객이 이용하는 화면의 일관성을 고려했습니다.",
+        "problem": "커피 상품 탐색부터 장바구니와 주문 관리까지 자연스럽게 이어지는 구매 흐름이 필요했습니다.",
+        "solution": "React·Redux Toolkit 기반 스토어를 Express API와 연결하여 상품 탐색 및 회원 주문 기능을 구현했습니다.",
+        "details": [
+          "상품 탐색, 장바구니, 회원 주문 관리",
+          "Express 서비스와 MongoDB 데이터 저장"
+        ],
+        "type": "커머스 애플리케이션",
+        "focus": "상품 탐색 → 장바구니 → 주문",
+        "summary": "",
+        "imageAlt": "라테 이미지와 메뉴 탐색 기능을 보여주는 Espresso Yourself 커피 스토어"
+      },
+      "visualsort-ai": {
+        "category": "AI / 컴퓨터 비전",
+        "description": "입력 이미지를 여섯 가지 폐기물 재질로 분류하는 애플리케이션입니다. FastAPI로 MobileNetV2 추론을 제공하고, React 화면에서 이미지 업로드와 카메라 촬영, 브라우저 내 예측 이력을 지원합니다.",
+        "problem": "이미지 분류 모델의 예측 결과를 활용하려면 입력과 결과 확인, 이력 조회가 가능한 사용 흐름이 필요했습니다.",
+        "solution": "FastAPI로 MobileNetV2 추론을 제공하고 React 애플리케이션에서 여섯 가지 폐기물 재질의 분류 결과를 표시했습니다.",
+        "details": [
+          "이미지 업로드 및 카메라 촬영",
+          "브라우저에 저장되는 이력과 이력 기반 분석"
+        ],
+        "type": "컴퓨터 비전 애플리케이션",
+        "focus": "이미지 → 분류",
+        "summary": "",
+        "imageAlt": "재질별 예시 이미지와 업로드 영역을 보여주는 VisualSort AI 폐기물 분류 화면"
+      }
+    }
+  },
+  "experience": {
+    "eyebrow": "경력 사항",
+    "heading": [
+      "기술로 가치를",
+      "만들어 온 경험"
+    ],
+    "present": "재직 중",
+    "content": {
+      "furong-uptech": {
+        "title": "풀스택 개발자 · AI 엔지니어",
+        "summary": "API 안정성, 컴퓨터 비전 추론, 검색 증강 언어 모델 워크플로를 아우르는 풀스택 애플리케이션 개발을 담당했습니다.",
+        "responsibilities": [
+          {
+            "title": "API 성능 최적화",
+            "points": [
+              "반복적인 PostgreSQL·MongoDB 조회와 비용이 큰 GraphQL 요청을 개선하기 위해 Redis 캐싱과 데이터 조회 흐름 최적화를 적용했습니다."
+            ]
+          },
+          {
+            "title": "트래픽 제어 및 서비스 안정성",
+            "points": [
+              "Redis 기반 요청 제한을 구현하고 NestJS·GraphQL API 응답 형식을 표준화했습니다.",
+              "Next.js 로딩·오류 상태를 백엔드 동작과 맞추어 사용자에게 일관된 처리 상태를 제공했습니다."
+            ]
+          },
+          {
+            "title": "AI 추론 연동",
+            "points": [
+              "Python, PyTorch, OpenCV를 활용하여 컴퓨터 비전 처리와 추론 결과를 애플리케이션 기능에 연결했습니다."
+            ]
+          },
+          {
+            "title": "LLM 및 RAG 엔지니어링",
+            "points": [
+              "임베딩과 벡터 검색, 언어 모델 기반 처리 흐름을 구현했습니다.",
+              "LoRA/PEFT를 활용한 TinyLlama 파인튜닝을 수행하고 생성 결과를 베이스라인과 비교했습니다."
+            ]
+          },
+          {
+            "title": "배포 및 보안",
+            "points": [
+              "Docker, JWT·세션 인증, Multer, Cloudinary를 활용하여 배포와 안전한 파일 처리를 구현했습니다."
+            ]
+          }
+        ]
+      },
+      "nextbrain": {
+        "title": "프런트엔드 개발자",
+        "summary": "재사용 가능한 컴포넌트 구조와 일관된 공유 상태, 안정적인 API 연동에 중점을 두고 프런트엔드 애플리케이션을 개발했습니다.",
+        "responsibilities": [
+          {
+            "title": "프런트엔드 성능 개선",
+            "points": [
+              "React Query와 Apollo Client의 요청 패턴 및 상태 갱신 방식을 최적화하여 반복 조회와 불필요한 컴포넌트 렌더링을 줄였습니다."
+            ]
+          },
+          {
+            "title": "컴포넌트 아키텍처",
+            "points": [
+              "React, Next.js, TypeScript와 Tailwind CSS, Material UI를 활용하여 일관성과 유지보수성을 고려한 재사용 컴포넌트를 개발했습니다."
+            ]
+          },
+          {
+            "title": "상태 관리",
+            "points": [
+              "화면 간 정보 불일치를 해결하기 위해 Redux와 Context API의 공유 상태 구조를 정리했습니다."
+            ]
+          },
+          {
+            "title": "API 연동",
+            "points": [
+              "Axios, React Query, Apollo Client를 활용하여 검색, 필터, 페이지네이션, 폼 기능을 구현했습니다.",
+              "백엔드 개발자와 협업하여 REST·GraphQL 응답 문제와 비동기 렌더링 문제를 진단했습니다."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "연락하기",
+    "heading": [
+      "함께 만들",
+      "다음 가능성."
+    ],
+    "invitation": "소프트웨어·AI 엔지니어링 기회와 제품 개발에 관한 이야기를 기다립니다. 함께 해결할 과제가 있다면 편하게 연락해 주세요.",
+    "direct": "이메일 및 전화",
+    "social": "온라인 프로필",
+    "location": "대한민국 서울",
+    "timezone": "한국 표준시 · UTC+9",
+    "final": [
+      "다음 아이디어를,",
+      "가치 있는 서비스로."
+    ],
+    "cta": "연락하기"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "요청하신 페이지가 존재하지 않습니다.",
+    "back": "홈으로 돌아가기"
+  },
+  "technologyConcepts": {
+    "rag": "RAG / 임베딩",
+    "llm": "LLM 연동"
+  }
+}

@@ -1,0 +1,36 @@
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.heroAtmosphere { position: absolute; inset: 5% -4% 0 45%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 60% 40%,#6366f113,transparent 65%); }
+.heroGrid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 70px; align-items: center; padding-block: 144px 100px; }
+.heroCopy { min-width: 0; }
+.eyebrow { font-family: var(--font-geist-mono),monospace; font-size: .625rem; line-height: 1.8; letter-spacing: .08em; color: #b6a0d7; }
+.heroTitle { margin-top: 24px; font-size: clamp(2.8rem,4.5vw,4.15rem); line-height: 1.02; font-weight: 800; letter-spacing: -.065em; text-wrap: balance; }
+.heroTitle > span { color: #b5bdcf; }
+.heroDescription { max-width: 510px; margin-top: 28px; font-size: 1rem; line-height: 1.9; color: #9793a3; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }.heroActions > a,.heroActions > button { border-radius: 100px; }
+.textLink { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; color: #b4adbf; font-size: .75rem; }.textLink:hover { color: #d5baff; }
+.heroSocials { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; }.heroNote { font-size: .625rem; color: #716b81; }
+.heroPortrait { justify-self: end; min-width: 0; width: 100%; max-width: 440px; }
+@media(max-width:1199px) { .heroGrid { gap: 40px; }.heroTitle { font-size: 3.4rem; } }
+@media(max-width:1023px) { .heroGrid { grid-template-columns: minmax(0,1fr); gap: 48px; padding-block: 124px 80px; }.heroCopy { max-width: 680px; }.heroTitle { font-size: clamp(2.8rem,7vw,4rem); max-width: 650px; }.heroPortrait { justify-self: center; max-width: 400px; } }
+@media(max-width:639px) { .heroGrid { padding-block: 118px 70px; gap: 38px; }.heroTitle { font-size: 2.75rem; }.eyebrow { font-size: .5rem; }.heroDescription { font-size: .9375rem; }.heroActions > * { flex: 1 1 auto; }.heroNote { width: 100%; }.heroPortrait { max-width: 350px; } }
+@media(prefers-reduced-motion:reduce) { .heroActions > a:hover { transform: none; } }
+/* Personal branding and editorial quotation. */
+.heroGrid { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:56px; padding-block:132px 100px; }
+.personalBrand { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin-top:20px; }
+.personalBrand p { font-size:clamp(1.25rem,2.1vw,1.8rem); font-weight:750; letter-spacing:-.035em; text-transform:uppercase; color:#f2f1f7; }
+.personalBrand > span { font-size:1.05rem; color:#a78cce; font-style:italic; }
+.heroTitle { position:relative; margin-top:28px; font-size:clamp(2.3rem,3.7vw,3.45rem); line-height:1.12; letter-spacing:-.055em; text-wrap:pretty; }
+.heroTitle .quoteLine,.heroTitle .quoteAccent { display:block; color:#f4f4f7; }
+.heroTitle .quoteAccent { color:#b99ce8; }
+.heroTitle .quoteMark { position:absolute; left:-.48em; top:-.08em; font-size:.7em; color:#a28aba; }
+.heroRole { margin-top:26px; font-size:.875rem; line-height:1.7; font-weight:600; color:#d0c7df; }
+.heroDescription { margin-top:12px; font-size:.9375rem; line-height:1.85; max-width:590px; }
+.heroActions { align-items:flex-start; gap:12px; margin-top:26px; }
+.downloadActions { display:flex; flex-wrap:wrap; gap:10px; }
+.downloadActions > * { border-radius:100px; }
+.heroActions :global(.button) { padding-inline:18px; font-size:.75rem; min-height:46px; }
+.heroSocials { margin-top:18px; }
+:global(html[lang='ko']) .heroTitle { font-size:clamp(2rem,3.3vw,3rem); line-height:1.35; letter-spacing:-.045em; word-break:keep-all; }
+@media(max-width:1199px){.heroGrid{gap:36px;}.heroActions{flex-direction:column;}.heroTitle{font-size:2.8rem;}}
+@media(max-width:1023px){.heroGrid{grid-template-columns:minmax(0,1fr);padding-top:124px;gap:44px;}.heroCopy{max-width:700px;}.heroTitle{font-size:clamp(2.5rem,6vw,3.5rem);}.heroActions{flex-direction:row;}:global(html[lang='ko']) .heroTitle{font-size:clamp(2rem,5vw,3rem);}}
+@media(max-width:639px){.heroGrid{padding-top:112px;gap:40px;}.personalBrand{margin-top:16px;}.personalBrand p{font-size:1.35rem;}.heroTitle{font-size:2.35rem;margin-top:22px;line-height:1.15;}.heroTitle .quoteMark{left:-.4em;}.heroRole{margin-top:22px;font-size:.8125rem;}.heroActions{display:grid;grid-template-columns:minmax(0,1fr);}.downloadActions{display:grid;grid-template-columns:minmax(0,1fr);}.heroActions :global(.button){width:100%;font-size:.8125rem;}.heroNote{line-height:1.7;}:global(html[lang='ko']) .heroTitle{font-size:2rem;line-height:1.4;}}

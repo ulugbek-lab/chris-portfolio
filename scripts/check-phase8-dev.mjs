@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{for(const locale of ['en','ko']){const page=await browser.newPage({reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});await page.goto(`http://localhost:3000/${locale}`,{waitUntil:'load',timeout:60000});await page.locator('[data-portrait-frame] img').evaluate(img=>img.decode());await page.waitForTimeout(1000);assert.equal(await page.locator('html').getAttribute('lang'),locale);assert.equal(await page.locator('[data-project]').count(),5);assert((await page.locator('#home').innerText()).includes('ULUGBEK TOSHTEMIROV'));assert.deepEqual(errors,[]);console.log(`${locale}: development preview passed`);await page.close();}}finally{await browser.close();}
