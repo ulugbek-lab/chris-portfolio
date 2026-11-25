@@ -3,17 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CodeXml, Menu, X, Download } from 'lucide-react';
-import { sections, identity, documentUrls } from '@/config/portfolio';
+import { sections, identity } from '@/config/portfolio';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 import { motionTokens } from '@/lib/motion';
 import styles from './navbar.module.css';
 import { useLocale } from '@/i18n/provider';
 import { LanguageSwitcher } from './language-switcher';
-import { ConfiguredLink } from './configured-link';
+import { DocumentLink } from './document-link';
 
 export function Navbar() {
-  const {locale,messages:m}=useLocale();
-  const docs=documentUrls(locale);
+  const {messages:m}=useLocale();
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState('home');
   const toggle = useRef<HTMLButtonElement>(null);
@@ -41,9 +40,9 @@ export function Navbar() {
     <div className={styles.pill}>
       <a href="#home" className={styles.wordmark} aria-label={m.nav.homeLabel}><CodeXml size={22} aria-hidden="true" /><span>{identity.displayName}<span className={styles.wordmarkDot}>.</span></span></a>
       <nav aria-label={m.nav.main} className={styles.desktop}>{items.map(item=><a key={item.id} href={`#${item.id}`} aria-current={active===item.id?'location':undefined} className={styles.navLink} onClick={()=>setActive(item.id)}>{active===item.id&&<motion.span aria-hidden="true" className={styles.activeHighlight} layoutId="active-navigation" transition={{duration:reduced?0:.3,ease:motionTokens.ease}}/>}<span>{item.label}</span></a>)}</nav>
-      <div className={styles.navActions}><LanguageSwitcher />{docs.resume && <ConfiguredLink href={docs.resume} label={m.common.resume} download className={styles.resume}><Download size={14} aria-hidden="true"/>{m.common.resume}</ConfiguredLink>}
+      <div className={styles.navActions}><LanguageSwitcher /><DocumentLink type="resume" label={m.common.resume} className={styles.resume}><Download size={14} aria-hidden="true"/>{m.common.resume}</DocumentLink>
       <button ref={toggle} type="button" className={styles.toggle} aria-label={open?m.nav.close:m.nav.open} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(!open)}>{open?<X size={21} aria-hidden="true"/>:<Menu size={21} aria-hidden="true"/>}</button></div>
     </div>
-    <AnimatePresence initial={false}>{open&&<motion.nav key="mobile-menu" id="mobile-navigation" aria-label={m.nav.mobile} className={styles.mobile} initial={reduced?false:{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-6}} transition={{duration:reduced?0:.2}}>{items.map(item=><a key={item.id} href={`#${item.id}`} aria-current={active===item.id?'location':undefined} onClick={()=>{setOpen(false);setActive(item.id);}}>{item.label}<span aria-hidden="true">↗</span></a>)}</motion.nav>}</AnimatePresence>
+    <AnimatePresence initial={false}>{open&&<motion.nav key="mobile-menu" id="mobile-navigation" aria-label={m.nav.mobile} className={styles.mobile} initial={reduced?false:{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-6}} transition={{duration:reduced?0:.2}}>{items.map(item=><a key={item.id} href={`#${item.id}`} aria-current={active===item.id?'location':undefined} onClick={()=>{setOpen(false);setActive(item.id);}}>{item.label}<span aria-hidden="true">↗</span></a>)}<DocumentLink type="resume" label={m.common.resume} className={`${styles.resume} ${styles.mobileResume}`}><Download size={16} aria-hidden="true"/>{m.common.resume}</DocumentLink></motion.nav>}</AnimatePresence>
   </header>;
 }

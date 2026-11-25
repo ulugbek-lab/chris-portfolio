@@ -13,20 +13,12 @@ export const sections = [
 ] as const;
 // Configure authentic document/profile URLs only.
 export const links: Record<
-  "resume" | "github" | "linkedin" | "email",
+  "github" | "linkedin" | "email",
   string | null
 > = {
-  resume: null,
   github: "https://github.com/ulugbek-lab",
   linkedin: null,
   email: `mailto:${contact.email}`,
-};
-
-// Add authentic resume files under public/ and configure their URLs here.
-// Existing `links.resume` remains the fallback for the English resume.
-export const resumes: { english: string | null; korean: string | null } = {
-  english: null,
-  korean: null,
 };
 
 export const portrait = {
@@ -110,11 +102,5 @@ export const profileStatistics = [
   { id: 'ai', value: 4, suffix: '', label: 'AI Projects' },
 ] as const;
 
-// Configure only real, available PDFs. No placeholder paths are served.
-export const portfolios: { english: string | null; korean: string | null } = { english: null, korean: null };
-export function documentUrls(locale: 'en' | 'ko') {
-  return { resume: locale === 'ko' ? resumes.korean : resumes.english ?? links.resume,
-    portfolio: locale === 'ko' ? portfolios.korean : portfolios.english };
-}
 // Optional verified deployment URL; leave unset for local previews.
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || null;

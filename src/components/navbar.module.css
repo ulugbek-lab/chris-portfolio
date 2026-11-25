@@ -16,3 +16,10 @@
 @media(max-width:1199px) and (min-width:1024px){.pill{gap:12px;padding-left:16px;}.navLink{padding-inline:10px;}.navActions{gap:6px;}}
 @media(max-width:1023px){.header{width:min(100% - 40px,704px);}}
 @media(max-width:639px){.header{width:calc(100% - 32px);}.pill{gap:8px;padding-left:16px;}.navActions{gap:6px;}.languages a{min-height:34px;padding-inline:9px;}.resume{display:none;}}
+/* One persistent action on desktop/tablet; one prominent action in the phone menu. */
+.resume { min-height:40px; padding:8px 13px; border-color:#a78bfa55; background:#8b5cf618; color:#e0d2f5; white-space:nowrap; }
+.resume:hover { background:#8b5cf62b; border-color:#bba0f080; }
+.resume:focus-visible { outline:2px solid #c4a5ff; outline-offset:4px; }
+.resume:disabled { opacity:.5; cursor:not-allowed; }
+.mobile .mobileResume { display:none; }
+@media(max-width:639px){.mobile .mobileResume{display:flex;justify-content:center;gap:8px;margin-top:10px;min-height:46px;border-radius:12px;}}

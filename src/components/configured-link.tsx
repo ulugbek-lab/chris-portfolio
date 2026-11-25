@@ -11,7 +11,7 @@ type Props = {
   label: string;
   children: ReactNode;
   className?: string;
-  download?: boolean;
+  download?: boolean | string;
 };
 
 export function ConfiguredLink({ href, label, children, className = '', download = false }: Props) {
