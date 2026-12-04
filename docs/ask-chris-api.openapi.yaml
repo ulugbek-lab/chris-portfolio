@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: Ask Chris ephemeral Live credentials
+  version: 1.0.0
+  description: Same-origin, opt-in issuance. Public Vercel requires Turnstile and shared Redis limits. Never returns a permanent key.
+paths:
+  /api/ask-chris/token:
+    post:
+      operationId: createAskChrisSession
+      description: Reserves one global slot for 210 seconds. No automatic retries. Token is single-use, expires after 180 seconds, and must connect within 30 seconds. Server locks model and full Live configuration.
+      parameters:
+        - in: header
+          name: Origin
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [locale]
+              properties:
+                locale: { type: string, enum: [en, ko] }
+                challenge:
+                  {
+                    type: string,
+                    maxLength: 2048,
+                    description: Required for production Turnstile verification.,
+                  }
+      responses:
+        "200":
+          description: Single-use credential; Cache-Control no-store, private.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, model, expiresAt, apiVersion]
+                properties:
+                  token:
+                    {
+                      type: string,
+                      description: Sensitive ephemeral token; never log.,
+                    }
+                  model:
+                    {
+                      type: string,
+                      const: gemini-2.5-flash-native-audio-preview-12-2025,
+                    }
+                  expiresAt:
+                    { type: integer, description: Unix epoch milliseconds. }
+                  apiVersion: { type: string, const: v1beta }
+        "400":
+          description: Invalid JSON, content type, locale, or body larger than 4096 bytes.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "403":
+          description: Forbidden origin or invalid/missing production challenge.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429":
+          description: Local/shared limit or upstream quota exhausted. No automatic retry.
+          headers:
+            Retry-After:
+              schema: { type: string, const: "210" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "503":
+          description: Disabled, unconfirmed Free Tier, missing configuration, unsupported model, failed upstream auth, or service unavailable.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          enum:
+            [
+              INVALID_REQUEST,
+              FORBIDDEN,
+              CHALLENGE_REQUIRED,
+              RATE_LIMITED,
+              QUOTA_EXHAUSTED,
+              CREDENTIALS,
+              UNAVAILABLE,
+            ]

@@ -1,29 +1,40 @@
 'use client';
-import {motion} from 'motion/react';
-import {ArrowUpRight,Download,FileDown,Mail} from 'lucide-react';
-import {useLocale} from '@/i18n/provider';
-import {useMotionPreference} from '@/hooks/use-motion-preference';
-import {identity,links} from '@/config/portfolio';
-import {ConfiguredLink} from './configured-link';
-import {DocumentLink} from './document-link';
-import {Portrait} from './portrait';
-import {BrandLogo} from './brand';
-import {motionTokens,revealFrames} from '@/lib/motion';
+import { motion } from 'motion/react';
+import { ArrowUpRight, AudioLines, Mail } from 'lucide-react';
+import { useLocale } from '@/i18n/provider';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
+import { identity, links } from '@/config/portfolio';
+import { ConfiguredLink } from './configured-link';
+import { HeroAICard } from './hero-ai-card';
+import { BrandLogo } from './brand';
+import { useAssistantLauncher } from './ask-chris/launcher';
+import { motionTokens, revealFrames } from '@/lib/motion';
 import styles from './homepage.module.css';
-export function Hero(){
- const {messages:m}=useLocale();const reduced=useMotionPreference();
- const entrance=(delay:number)=>({initial:{opacity:1,y:0},animate:reduced?undefined:revealFrames.slide,transition:{duration:motionTokens.entrance,delay:reduced?0:delay,ease:motionTokens.ease}});
- return <section id="home" aria-labelledby="hero-title" className={styles.hero}>
- <motion.div initial={{x:0,opacity:.5}} aria-hidden="true" className={styles.heroAtmosphere} animate={reduced?undefined:{x:[0,12,0],opacity:[.5,.75,.5]}} transition={{duration:18,repeat:Infinity,ease:'easeInOut'}}/>
- <div className={`container-shell ${styles.heroGrid}`}><div className={styles.heroCopy}>
- <motion.p {...entrance(0)} className={styles.eyebrow}>{m.hero.eyebrow}</motion.p>
- <motion.div {...entrance(.05)} className={styles.personalBrand}><p>{identity.fullName}</p><span>{identity.displayName}</span></motion.div>
- <motion.h1 {...entrance(.1)} id="hero-title" className={styles.heroTitle}><span aria-hidden="true" className={styles.quoteMark}>“</span>{m.hero.quote.map((line,index)=><span key={line} className={index===2?styles.quoteAccent:styles.quoteLine}>{line}{index<2&&' '}{index===2&&<span aria-hidden="true">”</span>}</span>)}</motion.h1>
- <motion.p {...entrance(.16)} className={styles.heroRole}>{m.hero.role}</motion.p>
- <motion.p {...entrance(.2)} className={styles.heroDescription}>{m.hero.description}</motion.p>
- <motion.div {...entrance(.25)} className={styles.heroActions}><motion.a href="#projects" className="button button-primary" whileHover={reduced?undefined:{y:-2}}>{m.common.viewProjects}<ArrowUpRight size={16} aria-hidden="true"/></motion.a><div className={styles.downloadActions}>
- <DocumentLink type="resume" label={m.common.downloadResume} className="button button-secondary"><Download size={16} aria-hidden="true"/>{m.common.downloadResume}</DocumentLink>
- <DocumentLink type="portfolio" label={m.common.downloadPortfolio} className="button button-secondary"><FileDown size={16} aria-hidden="true"/>{m.common.downloadPortfolio}</DocumentLink></div></motion.div>
- <motion.div {...entrance(.3)} className={styles.heroSocials}><ConfiguredLink href={links.github} label="GitHub" className={styles.textLink}><BrandLogo icon="github" size={16}/>GitHub</ConfiguredLink><ConfiguredLink href={links.email} label={m.common.contactEmail} className={styles.textLink}><Mail size={16} aria-hidden="true"/>{m.common.contact}</ConfiguredLink><span className={styles.heroNote}>{m.hero.note}</span></motion.div>
- </div><div className={styles.heroPortrait}><Portrait/></div></div></section>;
+
+export function Hero() {
+  const { messages: m, locale } = useLocale();
+  const reduced = useMotionPreference();
+  const { open, openAssistant } = useAssistantLauncher();
+  const entrance = (delay: number) => ({ initial: false as const, animate: reduced ? undefined : revealFrames.slide, transition: { duration: motionTokens.entrance, delay: reduced ? 0 : delay, ease: motionTokens.ease } });
+  return <section id="home" aria-labelledby="hero-title" className={styles.hero}>
+    <div aria-hidden="true" className={styles.heroAtmosphere} />
+    <div className={`container-shell ${styles.heroGrid}`}>
+      <div className={styles.heroCopy}>
+        <motion.p {...entrance(0)} className={styles.eyebrow}>{m.hero.eyebrow}</motion.p>
+        <motion.div {...entrance(.04)} className={styles.personalBrand}><p>{identity.fullName}</p><span>{identity.displayName}</span></motion.div>
+        <h1 id="hero-title" className={styles.heroTitle}>
+          {locale === 'en' ? <><motion.span {...entrance(.08)} className={styles.headlineLine}>{m.hero.headline.first}</motion.span>{' '}<motion.span {...entrance(.14)} className={styles.headlineLine}>{m.hero.headline.second}{' '}<span className={styles.headlineAccent}>{m.hero.headline.accent}</span></motion.span></> : <><motion.span {...entrance(.08)} className={styles.headlineLine}><span className={styles.headlineAccent}>{m.hero.headline.accent}</span>{' '}{m.hero.headline.first}</motion.span>{' '}<motion.span {...entrance(.14)} className={styles.headlineLine}>{m.hero.headline.second}</motion.span></>}
+        </h1>
+        <motion.p {...entrance(.18)} className={styles.heroRole}>{m.hero.role}</motion.p>
+        <motion.p {...entrance(.22)} className={styles.heroDescription}>{m.hero.description}</motion.p>
+        <motion.div {...entrance(.26)} className={styles.heroActions}>
+          <motion.a href="#projects" className={styles.projectsButton} whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: .98 }}>{m.common.viewProjects}<ArrowUpRight size={17} aria-hidden="true" /></motion.a>
+          <motion.button type="button" className={styles.talkButton} aria-haspopup="dialog" aria-expanded={open} aria-controls="ask-chris-panel" onClick={() => openAssistant()} whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: .98 }}><AudioLines size={20} aria-hidden="true" />{m.hero.talk}</motion.button>
+        </motion.div>
+        <motion.div {...entrance(.3)} className={styles.heroSocials}><ConfiguredLink href={links.github} label="GitHub" className={styles.textLink}><BrandLogo icon="github" size={17} />GitHub</ConfiguredLink><ConfiguredLink href={links.email} label={m.common.contactEmail} className={styles.textLink}><Mail size={17} aria-hidden="true" />{m.common.contact}</ConfiguredLink><span className={styles.heroNote}>{m.hero.note}</span></motion.div>
+      </div>
+      <motion.div {...entrance(.18)} className={styles.heroVisual}><HeroAICard /></motion.div>
+    </div>
+    <svg className={styles.lowerWave} viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 88 C230 16 334 42 550 90 S810 134 1040 78 S1270 42 1460 74" /></svg>
+  </section>;
 }

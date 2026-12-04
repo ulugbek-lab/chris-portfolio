@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Ask Chris AI
+
+The English/Korean voice assistant uses Gemini Live with server-issued ephemeral credentials, a three-minute limit, and no automatic model fallback. See [setup, privacy, safeguards and verification](docs/ask-chris-ai.md) before enabling it publicly. Production issuance requires an explicitly confirmed Free Tier project, Redis rate limits and Turnstile.

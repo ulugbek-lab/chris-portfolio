@@ -46,14 +46,25 @@
   },
   "hero": {
     "eyebrow": "FULL-STACK ENGINEERING · APPLIED AI",
-    "quote": [
-      "I build systems that work,",
-      "experiences that matter,",
-      "and intelligence that makes a difference."
-    ],
     "role": "Full-Stack Developer & Applied AI Engineer",
-    "description": "I design and develop scalable web applications, reliable backend systems, and practical AI solutions — connecting thoughtful product experiences with robust engineering.",
-    "note": "Product thinking. End-to-end engineering."
+    "description": "I design and build scalable web applications and AI solutions that solve real-world problems and create meaningful value.",
+    "note": "Product thinking. End-to-end engineering.",
+    "headline": {
+      "first": "Building practical",
+      "second": "systems",
+      "accent": "with AI."
+    },
+    "talk": "Talk to Ask Chris AI",
+    "ai": {
+      "subtitle": "Your interactive portfolio guide",
+      "description": "Ask anything about my experience, projects, or skills.",
+      "languages": "Voice conversations in English & Korean",
+      "topics": {
+        "about": "About Chris",
+        "projects": "AI Projects",
+        "experience": "Experience"
+      }
+    }
   },
   "portrait": {
     "top": "INTERFACE / SYSTEM / INTELLIGENCE",
@@ -291,5 +302,49 @@
   "technologyConcepts": {
     "rag": "RAG / embeddings",
     "llm": "LLM integration"
+  },
+  "askChris": {
+    "label": "Ask Chris AI",
+    "subtitle": "Your guide to my projects & experience",
+    "eyebrow": "A CONVERSATION, NOT A SEARCH",
+    "prompt": "Meet the engineer behind the work.",
+    "description": "Ask about projects, technical decisions, or engineering experience. Speak in English or Korean.",
+    "start": "Start Conversation",
+    "end": "End Conversation",
+    "mute": "Mute microphone",
+    "unmute": "Unmute microphone",
+    "close": "Close assistant",
+    "privacy": "Microphone audio is sent to Google’s AI service for processing. We do not save audio or conversations. Free-tier data may be used by Google to improve its products.",
+    "limit": "Up to 3 minutes · English / 한국어",
+    "transcript": "Live transcript",
+    "you": "You",
+    "assistant": "AI assistant",
+    "links": "Explore the portfolio",
+    "challenge": "Complete the security check to start.",
+    "idle": "Ready when you are",
+    "connecting": "Connecting securely…",
+    "listening": "Listening · go ahead",
+    "thinking": "Thinking…",
+    "speaking": "Speaking · you can interrupt",
+    "muted": "Microphone muted",
+    "disconnected": "Conversation ended",
+    "error": "Unable to connect",
+    "errors": {
+      "UNAVAILABLE": "Voice conversations are temporarily unavailable. Please try again later. You can still explore the portfolio below.",
+      "RATE_LIMITED": "The assistant is busy or its session limit has been reached. Please try again later.",
+      "QUOTA_EXHAUSTED": "The available voice quota has been reached. Please try again later.",
+      "CREDENTIALS": "Voice access could not be authorized. Please try again later.",
+      "CHALLENGE_REQUIRED": "Please complete a new security check and try again.",
+      "PERMISSION": "Microphone access was denied. Allow microphone access in your browser settings, then try again.",
+      "MICROPHONE": "Your microphone is unavailable. Check that it is connected and not in use by another app.",
+      "UNSUPPORTED": "Voice requires HTTPS or localhost and a browser with microphone and AudioWorklet support.",
+      "CONNECTION": "The voice connection could not be completed. Check your connection and try again later."
+    },
+    "suggestionTitle": "Suggested question",
+    "suggestions": {
+      "about": "Tell me about Chris’s professional background.",
+      "projects": "Which applied AI projects has Chris built?",
+      "experience": "Tell me about Chris’s engineering experience."
+    }
   }
 }
