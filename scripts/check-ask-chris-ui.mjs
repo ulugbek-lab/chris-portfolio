@@ -21,7 +21,7 @@ try {
     await page.screenshot({ path: `artifacts/ask-chris/${locale}-${width}.png` });
     for (const code of ['UNAVAILABLE', 'QUOTA_EXHAUSTED', 'CREDENTIALS']) {
       await page.route('**/api/ask-chris/token', route => route.fulfill({ status: code === 'QUOTA_EXHAUSTED' ? 429 : 503, contentType: 'application/json', body: JSON.stringify({ code }) }));
-      await dialog.getByRole('button', { name: locale === 'en' ? 'Start Conversation' : '대화 시작', exact: true }).click();
+      await dialog.getByRole('button', { name: locale === 'en' ? 'Start Conversation' : '대화 시작하기', exact: true }).click();
       await dialog.getByRole('alert').waitFor();
       assert(await page.evaluate(() => window.__micTracks.length > 0 && window.__micTracks.every(t => t.readyState === 'ended')));
       await page.unroute('**/api/ask-chris/token');

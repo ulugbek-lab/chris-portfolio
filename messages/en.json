@@ -44,10 +44,21 @@
     "portraitUnavailable": "Portrait unavailable.",
     "portraitHint": "The photograph could not be loaded."
   },
+  "badge": {
+    "label": "Interactive hanging ID badge",
+    "photoAlt": "Portrait of Ulugbek Toshtemirov on his ID badge",
+    "hint": "Drag to explore",
+    "dragLabel": "Drag badge, or use arrow keys to swing it",
+    "keyboardHint": "Drag this handle in any direction. Use arrow keys to swing the badge.",
+    "flip": "Flip Badge",
+    "backLabel": "Back of badge",
+    "role": "Full-Stack Developer",
+    "aiRole": "Applied AI Engineer"
+  },
   "hero": {
     "eyebrow": "FULL-STACK ENGINEERING · APPLIED AI",
     "role": "Full-Stack Developer & Applied AI Engineer",
-    "description": "I design and build scalable web applications and AI solutions that solve real-world problems and create meaningful value.",
+    "description": "I design and build scalable web applications and AI solutions that solve real-world problems.",
     "note": "Product thinking. End-to-end engineering.",
     "headline": {
       "first": "Building practical",
@@ -60,7 +71,7 @@
       "description": "Ask anything about my experience, projects, or skills.",
       "languages": "Voice conversations in English & Korean",
       "topics": {
-        "about": "About Chris",
+        "about": "About",
         "projects": "AI Projects",
         "experience": "Experience"
       }
@@ -305,7 +316,7 @@
   },
   "askChris": {
     "label": "Ask Chris AI",
-    "subtitle": "Your guide to my projects & experience",
+    "subtitle": "Get answers about my work and experience.",
     "eyebrow": "A CONVERSATION, NOT A SEARCH",
     "prompt": "Meet the engineer behind the work.",
     "description": "Ask about projects, technical decisions, or engineering experience. Speak in English or Korean.",
@@ -345,6 +356,9 @@
       "about": "Tell me about Chris’s professional background.",
       "projects": "Which applied AI projects has Chris built?",
       "experience": "Tell me about Chris’s engineering experience."
-    }
+    },
+    "quickProjects": "Projects",
+    "quickContact": "Contact",
+    "privacyShort": "Audio is processed by Google; this site stores no recordings."
   }
 }
