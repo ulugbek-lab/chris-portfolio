@@ -417,3 +417,53 @@ html { scroll-padding-top: 110px; }
 html[lang='ko'] body {font-family:var(--font-geist-sans),'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;}
 html[lang='ko'] p {line-height:1.9;}
 .not-found {padding-block:160px;}.not-found h1{font-size:2.5rem;font-weight:700;}.not-found p{margin-block:24px;color:var(--muted);}.not-found a{color:#b59ae6;}
+
+/* Shared tactile controls: quiet surfaces, deliberate physical feedback. */
+:root {
+  --background: #171421;
+  --foreground: #f7f3ee;
+  --surface: #211b2d;
+  --surface-elevated: #292239;
+  --muted: #bdb4cb;
+  --accent: #a36bfa;
+  --secondary: #7437d6;
+  --border: #554961;
+  --cream: #f5f0e7;
+  --hard-shadow: #09060f;
+  --page-content-width: 1200px;
+  --page-gutter: clamp(20px, 3vw, 32px);
+}
+body::before { opacity: .012; }
+.tactile.tactile, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 1px solid #0b0712;
+  border-radius: 8px 8px 3px 8px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--hard-shadow);
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.tactile-primary.tactile-primary, .button-primary { background: #a36bfa; color: #160b29; }
+.tactile-secondary.tactile-secondary, .button-secondary { background: var(--cream); color: #21172e; border-color: #100c19; }
+.tactile-small.tactile-small { min-height: 44px; padding: 9px 13px; font-size: .8125rem; box-shadow: 3px 3px 0 var(--hard-shadow); }
+.tactile:not(:disabled):hover, .button:not(:disabled):hover { transform: translate(-1px,-2px); box-shadow: 5px 6px 0 var(--hard-shadow); filter: none; }
+.tactile-primary:not(:disabled):hover, .button-primary:not(:disabled):hover { background: #b585ff; color: #160b29; }
+.tactile-secondary:not(:disabled):hover, .button-secondary:not(:disabled):hover { background: #fffaf2; color: #21172e; }
+.tactile:not(:disabled):active, .button:not(:disabled):active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--hard-shadow); }
+.tactile:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid #c5a0ff; outline-offset: 5px; }
+section[id] { scroll-margin-top: 110px; }
+@media(prefers-reduced-motion:reduce) {
+  .tactile:not(:disabled):hover,.tactile:not(:disabled):active,.button:not(:disabled):hover,.button:not(:disabled):active { transform:none; }
+}
+
+.homepage-shell {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-content-width));
+  margin-inline: auto;
+}

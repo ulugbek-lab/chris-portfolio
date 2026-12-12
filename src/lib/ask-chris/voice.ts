@@ -81,7 +81,7 @@ export class PortfolioVoice {
         } catch { this.fail('CONNECTION'); }
       };
       this.state('listening');
-      session.sendClientContent({ turns: [{ role: 'user', parts: [{ text: this.locale === 'ko' ? '한국어로 AI 포트폴리오 어시스턴트라고 짧게 소개하고 무엇이 궁금한지 물어보세요.' : "Briefly introduce yourself as Chris's AI portfolio assistant and ask what I would like to know." }] }], turnComplete: true });
+      session.sendClientContent({ turns: [{ role: 'user', parts: [{ text: this.locale === 'ko' ? '한국어로 크리스의 AI 포트폴리오 도우미 유키라고 짧게 소개하고 무엇이 궁금한지 물어보세요.' : "Briefly introduce yourself as Yuki, Chris's AI portfolio assistant and ask what I would like to know." }] }], turnComplete: true });
     } catch (error) {
       if (this.closed) return;
       const name = error instanceof Error ? error.name : '';

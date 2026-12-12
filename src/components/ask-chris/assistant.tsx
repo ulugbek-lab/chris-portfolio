@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { AudioLines, Layers, FileText, Mail, Mic, MicOff, PhoneOff, X, ShieldCheck } from 'lucide-react';
 import { useLocale } from '@/i18n/provider';
@@ -10,8 +10,8 @@ import { useAssistantLauncher } from './launcher';
 import { DocumentLink } from '../document-link';
 import { Challenge } from './challenge';
 import styles from './assistant.module.css';
+import { YukiWaveform } from './waveform';
 
-const waveformHeights = [8, 12, 16, 34, 15, 28, 20, 38, 52, 24, 12, 14, 18, 40, 22, 14, 18, 26, 15, 32, 52, 30, 14, 10, 13, 8, 6, 10, 7];
 
 type Transcript = { role: 'user' | 'assistant'; text: string; finished: boolean };
 export function AskChrisAssistant() {
@@ -107,17 +107,15 @@ export function AskChrisAssistant() {
         <button ref={closeButton} type="button" onClick={close} aria-label={m.close} className={`${styles.iconButton} ${styles.close}`}><X size={23} aria-hidden="true" /></button>
         <header className={styles.header}>
           <span className={styles.mark} aria-hidden="true"><AudioLines size={42} strokeWidth={1.8} /></span>
-          <h2 id="ask-chris-title">Ask Chris AI</h2>
+          <h2 id="ask-chris-title">{m.title}</h2>
           <p id="ask-chris-subtitle">{m.subtitle}</p>
         </header>
-        <div className={styles.visualizer} data-active={active && !muted} data-speaking={state === 'speaking'} data-idle={!active} style={{ '--level': Math.min(level * 10, 1) } as CSSProperties} aria-hidden="true">
-          {waveformHeights.map((height, i) => <span key={i} style={{ '--bar': `${height}px`, '--delay': `${(i * -.09).toFixed(2)}s` } as CSSProperties} />)}
-        </div>
+        <YukiWaveform mode="voice" active={active && !muted} speaking={state === 'speaking'} idle={!active} level={Math.min(level * 10, 1)} />
         <p className={state === 'idle' ? styles.srOnly : styles.status} role="status">{m[state]}</p>
         {error && <p className={styles.error} role="alert">{m.errors[error as keyof typeof m.errors]}</p>}
         {topic && <aside className={styles.suggestion} aria-label={m.suggestionTitle}><span>{m.suggestionTitle}</span><p>{m.suggestions[topic]}</p></aside>}
         <div className={styles.controls}>
-          {!active ? <motion.button type="button" className={styles.start} onClick={start} disabled={Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !challenge} whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: .985 }}><Mic size={24} aria-hidden="true" />{m.start}</motion.button> : <><button type="button" className={styles.end} onClick={stop}><PhoneOff size={20} aria-hidden="true" />{m.end}</button><button type="button" className={`${styles.iconButton} ${styles.mute}`} disabled={state === 'connecting'} aria-label={muted ? m.unmute : m.mute} aria-pressed={muted} onClick={() => setMuted(voice.current?.toggleMute() ?? false)}>{muted ? <MicOff size={22} aria-hidden="true" /> : <Mic size={22} aria-hidden="true" />}</button></>}
+          {!active ? <motion.button type="button" className={`${styles.start} tactile tactile-primary`} onClick={start} disabled={Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !challenge}><Mic size={24} aria-hidden="true" />{m.start}</motion.button> : <><button type="button" className={styles.end} onClick={stop}><PhoneOff size={20} aria-hidden="true" />{m.end}</button><button type="button" className={`${styles.iconButton} ${styles.mute}`} disabled={state === 'connecting'} aria-label={muted ? m.unmute : m.mute} aria-pressed={muted} onClick={() => setMuted(voice.current?.toggleMute() ?? false)}>{muted ? <MicOff size={22} aria-hidden="true" /> : <Mic size={22} aria-hidden="true" />}</button></>}
         </div>
         {active && <p className={styles.limit}>{m.limit}</p>}
         {!active && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && <div className={styles.challenge}><p>{m.challenge}</p><Challenge key={challengeKey} locale={locale} onToken={onToken} /></div>}

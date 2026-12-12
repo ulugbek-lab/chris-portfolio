@@ -65,16 +65,17 @@
       "second": "systems",
       "accent": "with AI."
     },
-    "talk": "Talk to Ask Chris AI",
+    "talk": "Talk to Yuki",
     "ai": {
       "subtitle": "Your interactive portfolio guide",
-      "description": "Ask anything about my experience, projects, or skills.",
+      "description": "Your AI guide to my work, projects, and experience.",
       "languages": "Voice conversations in English & Korean",
       "topics": {
         "about": "About",
         "projects": "AI Projects",
         "experience": "Experience"
-      }
+      },
+      "title": "Yuki AI"
     }
   },
   "portrait": {
@@ -315,28 +316,28 @@
     "llm": "LLM integration"
   },
   "askChris": {
-    "label": "Ask Chris AI",
-    "subtitle": "Get answers about my work and experience.",
+    "label": "Talk to Yuki",
+    "subtitle": "Your AI guide to Chris’s work, projects, and experience.",
     "eyebrow": "A CONVERSATION, NOT A SEARCH",
-    "prompt": "Meet the engineer behind the work.",
+    "prompt": "Meet your AI portfolio guide.",
     "description": "Ask about projects, technical decisions, or engineering experience. Speak in English or Korean.",
     "start": "Start Conversation",
     "end": "End Conversation",
     "mute": "Mute microphone",
     "unmute": "Unmute microphone",
-    "close": "Close assistant",
+    "close": "Close Yuki",
     "privacy": "Microphone audio is sent to Google’s AI service for processing. We do not save audio or conversations. Free-tier data may be used by Google to improve its products.",
     "limit": "Up to 3 minutes · English / 한국어",
     "transcript": "Live transcript",
     "you": "You",
-    "assistant": "AI assistant",
+    "assistant": "Yuki",
     "links": "Explore the portfolio",
     "challenge": "Complete the security check to start.",
     "idle": "Ready when you are",
     "connecting": "Connecting securely…",
     "listening": "Listening · go ahead",
     "thinking": "Thinking…",
-    "speaking": "Speaking · you can interrupt",
+    "speaking": "Talking with Yuki",
     "muted": "Microphone muted",
     "disconnected": "Conversation ended",
     "error": "Unable to connect",
@@ -359,6 +360,34 @@
     },
     "quickProjects": "Projects",
     "quickContact": "Contact",
-    "privacyShort": "Audio is processed by Google; this site stores no recordings."
+    "privacyShort": "Audio is processed by Google; this site stores no recordings.",
+    "title": "Meet Yuki"
+  },
+  "yukiText": {
+    "label": "Ask Yuki",
+    "identity": "AI portfolio guide",
+    "placeholder": "Ask Yuki anything about me...",
+    "helper": "Text answers search verified portfolio content. For an open-ended conversation, use the microphone.",
+    "send": "Ask Yuki",
+    "loading": "Finding verified portfolio details…",
+    "close": "Close answer",
+    "answerLabel": "Yuki’s portfolio answer",
+    "verified": "Verified portfolio answer",
+    "empty": "Type a question first.",
+    "tooLong": "Please keep your question under 320 characters.",
+    "error": "Yuki couldn't answer right now. Please try again.",
+    "unknown": "I couldn’t match that question to verified portfolio information. Try a project name, skills, work experience, or education. You can also speak with me using the microphone.",
+    "stackIntro": "Chris’s portfolio uses these technologies:",
+    "education": "Chris graduated from Dong-A University in February 2026.",
+    "suggestions": {
+      "projects": "What has Chris built?",
+      "stack": "Tech stack?",
+      "experience": "Work experience?",
+      "education": "Education?"
+    },
+    "thinking": "Yuki is thinking...",
+    "responding": "Yuki is responding...",
+    "complete": "Yuki’s answer is ready.",
+    "retry": "Try again"
   }
 }

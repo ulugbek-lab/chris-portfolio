@@ -1,0 +1,19 @@
+.waveform { display:flex; align-items:center; justify-content:center; }
+.waveform span { flex-shrink:0; border-radius:5px; background:linear-gradient(#cdabff,#985be6); opacity:.85; transform:scaleY(.65); }
+/* Preserve the original idle, microphone-level, and speaking behavior exactly. */
+.voice { height:96px; gap:6px; margin:32px 0 28px; filter:drop-shadow(0 0 8px #a974ff25); }
+.voice span { width:5px; height:var(--bar); }
+.voice[data-idle=true] span { animation:invite 2.7s ease-in-out infinite alternate; animation-delay:var(--delay); }
+.voice[data-active=true] span { transform:scaleY(calc(.4 + var(--level))); transition:transform .12s; }
+.voice[data-speaking=true] span { animation:speaking .85s ease-in-out infinite alternate; animation-delay:var(--delay); }
+.text { width:116px; height:32px; gap:2px; flex-shrink:0; }
+.text span { width:2px; height:calc(var(--bar) * .5); transition:transform .18s,opacity .18s; }
+.text[data-state=idle] span { transform:scaleY(.5); opacity:.65; }
+.text[data-state=thinking] span { animation:thinking 1.15s ease-in-out infinite alternate; animation-delay:var(--delay); }
+.text[data-state=responding] span { animation:responding 1.5s ease-in-out infinite alternate; animation-delay:var(--delay); }
+@keyframes invite { from{transform:scaleY(.65);opacity:.65} to{transform:scaleY(.95);opacity:1} }
+@keyframes speaking { from{transform:scaleY(.3)} to{transform:scaleY(1.2)} }
+@keyframes thinking { from{transform:scaleY(.45);opacity:.65} to{transform:scaleY(.85);opacity:.95} }
+@keyframes responding { from{transform:scaleY(.45);opacity:.65} to{transform:scaleY(.65);opacity:.85} }
+@media(max-width:479px) { .voice{gap:4px;height:64px;margin:23px 0 20px}.voice span{width:3px}.text{width:100px;gap:1.5px} }
+@media(prefers-reduced-motion:reduce) { .waveform span{animation:none!important;transition:none!important;transform:scaleY(.7)!important} }

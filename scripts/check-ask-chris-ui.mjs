@@ -13,7 +13,7 @@ try {
       navigator.mediaDevices.getUserMedia = async (...args) => { window.__micRequests++; const stream = await get(...args); window.__micTracks.push(...stream.getTracks()); return stream; };
     });
     const page = await context.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/${locale}`); await page.locator('#home').getByRole('button', { name: locale === 'en' ? 'Talk to Ask Chris AI' : '크리스 AI와 대화하기', exact: true }).first().click();
+    await page.goto(`${base}/${locale}`); await page.locator('#home').getByRole('button', { name: locale === 'en' ? 'Talk to Yuki' : '유키와 대화하기', exact: true }).first().click();
     const dialog = page.getByRole('dialog'); await dialog.waitFor();
     assert.equal(await page.evaluate(() => window.__micRequests), 0, 'opening must not request microphone');
     assert.equal(await page.locator('body').evaluate(el => el.scrollWidth > innerWidth), false);
@@ -27,14 +27,14 @@ try {
       await page.unroute('**/api/ask-chris/token');
     }
     await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
-    assert.equal(await page.locator('#home').getByRole('button', { name: locale === 'en' ? 'Talk to Ask Chris AI' : '크리스 AI와 대화하기', exact: true }).first().getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('#home').getByRole('button', { name: locale === 'en' ? 'Talk to Yuki' : '유키와 대화하기', exact: true }).first().getAttribute('aria-expanded'), 'false');
     for (const id of ['about','services','projects','experience','contact']) assert.equal(await page.locator(`#${id}`).count(), 1);
     assert.deepEqual(errors, []); results.push({ locale, width, openClose: true, noAutomaticMicrophone: true, failureCleanup: true, reducedMotion: true, navigationPresent: true, errors });
     await context.close();
   }
   const context = await browser.newContext();
   await context.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
-  const page = await context.newPage(); await page.goto(`${base}/en`); await page.locator('#home').getByRole('button', { name: 'Talk to Ask Chris AI', exact: true }).first().click();
+  const page = await context.newPage(); await page.goto(`${base}/en`); await page.locator('#home').getByRole('button', { name: 'Talk to Yuki', exact: true }).first().click();
   await page.getByRole('button', { name: 'Start Conversation', exact: true }).click();
   await page.getByRole('alert').filter({ hasText: 'Microphone access was denied' }).waitFor();
   results.push({ deniedPermission: true });

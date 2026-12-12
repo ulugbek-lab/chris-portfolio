@@ -5,7 +5,7 @@ import { useLocale } from '@/i18n/provider';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 import { links } from '@/config/portfolio';
 import { ConfiguredLink } from './configured-link';
-import { HeroAICard } from './hero-ai-card';
+import { AskYuki } from './ask-chris/ask-yuki';
 import { BrandLogo } from './brand';
 import { HangingBadge } from './badge/hanging-badge';
 import { motionTokens, revealFrames } from '@/lib/motion';
@@ -17,20 +17,21 @@ export function Hero() {
   const entrance = (delay: number) => ({ initial: false as const, animate: reduced ? undefined : revealFrames.slide, transition: { duration: motionTokens.entrance, delay: reduced ? 0 : delay, ease: motionTokens.ease } });
   return <section id="home" aria-labelledby="hero-title" className={styles.hero}>
     <div aria-hidden="true" className={styles.heroAtmosphere} />
-    <div className={`container-shell ${styles.heroLayout}`}><div className={styles.heroGrid}>
+    <div className={`homepage-shell ${styles.heroLayout}`}><div className={styles.heroGrid}>
       <div className={styles.heroCopy}>
         <motion.p {...entrance(0)} className={styles.eyebrow}>{m.hero.eyebrow}</motion.p>
         <h1 id="hero-title" className={styles.heroTitle}>
           {locale === 'en' ? <><motion.span {...entrance(.08)} className={styles.headlineLine}>{m.hero.headline.first}</motion.span>{' '}<motion.span {...entrance(.14)} className={styles.headlineLine}>{m.hero.headline.second}{' '}<span className={styles.headlineAccent}>{m.hero.headline.accent}</span></motion.span></> : <><motion.span {...entrance(.08)} className={styles.headlineLine}><span className={styles.headlineAccent}>{m.hero.headline.accent}</span>{' '}{m.hero.headline.first}</motion.span>{' '}<motion.span {...entrance(.14)} className={styles.headlineLine}>{m.hero.headline.second}</motion.span></>}
         </h1>
         <motion.p {...entrance(.22)} className={styles.heroDescription}>{m.hero.description}</motion.p>
+        <AskYuki key={locale} />
         <motion.div {...entrance(.26)} className={styles.heroActions}>
-          <motion.a href="#projects" className={styles.projectsButton} whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: .98 }}>{m.common.viewProjects}<ArrowUpRight size={17} aria-hidden="true" /></motion.a>
-          <ConfiguredLink href={links.github} label="GitHub" className={styles.githubButton}><BrandLogo icon="github" size={18} />GitHub</ConfiguredLink>
+          <motion.a href="#projects" className={`${styles.projectsButton} tactile tactile-primary`}>{m.common.viewProjects}<ArrowUpRight size={17} aria-hidden="true" /></motion.a>
+          <ConfiguredLink href={links.github} label="GitHub" className={`${styles.githubButton} tactile tactile-secondary`}><BrandLogo icon="github" size={18} tone="light" />GitHub</ConfiguredLink>
         </motion.div>
       </div>
-      <motion.div {...entrance(.18)}><HangingBadge /></motion.div>
-    </div><motion.div {...entrance(.3)}><HeroAICard /></motion.div></div>
+      <motion.div {...entrance(.18)} className={styles.badgeColumn}><HangingBadge /></motion.div>
+    </div></div>
     <svg className={styles.lowerWave} viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 88 C230 16 334 42 550 90 S810 134 1040 78 S1270 42 1460 74" /></svg>
   </section>;
 }

@@ -22,6 +22,12 @@ const ANCHOR_Y = 3.1;
 const SEGMENT = .5;
 const REST_Y = ANCHOR_Y - SEGMENT * 3 - CARD.attachment;
 const STEP = 1 / 60;
+// A near-critically damped response follows the grab point without teleporting
+// the body. The swivel settles a deliberate half-turn in about 0.6 seconds.
+const GRAB_STIFFNESS = 115;
+const GRAB_DAMPING = 12.8;
+const SWIVEL_STIFFNESS = 30;
+const SWIVEL_DAMPING = 4.8;
 
 function SceneReady({ onReady }: { onReady: () => void }) {
   const sent = useRef(false);
@@ -58,8 +64,31 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
     force: new Vector3(), velocity: new Vector3(), forward: new Vector3(0, 0, 1),
   });
   const interaction = useRef({ pointerId: -1, dragging: false, pending: false, startX: 0, startY: 0, yaw: 0, startYaw: 0, hover: 0, source: null as HTMLElement | null });
+  const intro = useRef({ visible: false, applied: false, cancelled: false });
+  const previousBack = useRef(props.back);
   const latest = useRef(props);
   useEffect(() => { latest.current = props; });
+  useEffect(() => {
+    const element = props.root.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => { intro.current.visible = entry.isIntersecting && entry.intersectionRatio >= .15; }, { threshold: .15 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [props.root]);
+  useEffect(() => {
+    if (previousBack.current !== props.back) {
+      intro.current.cancelled = true;
+      // A button-triggered flip takes over an active drag without a competing target.
+      const state = interaction.current;
+      if (state.dragging) {
+        const source = state.source, pointerId = state.pointerId;
+        state.dragging = false; state.pending = false; state.pointerId = -1; state.source = null;
+        if (source?.hasPointerCapture(pointerId)) source.releasePointerCapture(pointerId);
+        gl.domElement.setAttribute('data-dragging', 'false');
+      }
+    }
+    previousBack.current = props.back;
+  }, [props.back, gl]);
   useRopeJoint(fixed, a, [[0, 0, 0], [0, 0, 0], SEGMENT]);
   useRopeJoint(a, b, [[0, 0, 0], [0, 0, 0], SEGMENT]);
   useRopeJoint(b, c, [[0, 0, 0], [0, 0, 0], SEGMENT]);
@@ -103,10 +132,12 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
       coordinates(event);
       const hits = fromHandle ? [] : raycaster.intersectObject(visual.current, true);
       if (!fromHandle && !hits.length) return;
+      intro.current.cancelled = true;
       state.pointerId = event.pointerId; state.source = event.currentTarget as HTMLElement;
       state.startX = event.clientX; state.startY = event.clientY;
-      state.startYaw = latest.current.back ? Math.PI : 0;
       scratch.current.rotation.copy(card.current.rotation());
+      scratch.current.euler.setFromQuaternion(scratch.current.rotation, 'YXZ');
+      state.startYaw = scratch.current.euler.y;
       if (fromHandle) scratch.current.grab.set(0, 0, 0);
       else scratch.current.grab.copy(hits[0].point).sub(card.current.translation()).applyQuaternion(scratch.current.rotation.invert());
       scratch.current.plane.constant = 0;
@@ -145,7 +176,7 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
     const leave = () => { state.hover = 0; };
     const keys = (event: KeyboardEvent) => {
       const direction = { ArrowLeft: [-.35, 0, 0], ArrowRight: [.35, 0, 0], ArrowUp: [0, .45, 0], ArrowDown: [0, -.25, 0] }[event.key];
-      if (direction && card.current) { event.preventDefault(); card.current.applyImpulse({ x: direction[0], y: direction[1], z: 0 }, true); }
+      if (direction && card.current) { intro.current.cancelled = true; event.preventDefault(); card.current.applyImpulse({ x: direction[0], y: direction[1], z: 0 }, true); }
     };
     for (const element of [canvas, handle] as (HTMLElement | null)[]) if (element) {
       element.addEventListener('pointerdown', down);
@@ -171,18 +202,24 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
     const body = card.current;
     if (!body) return;
     const state = interaction.current;
+    // One physical nudge on first visibility. No timer, loop, or competing animation.
+    // Manual gestures cancel any not-yet-applied introduction immediately.
+    if (!intro.current.applied && !intro.current.cancelled && intro.current.visible && latest.current.active) {
+      intro.current.applied = true;
+      body.applyTorqueImpulse({ x: 0, y: 0, z: .18 }, true);
+    }
     scratch.current.rotation.copy(body.rotation()); scratch.current.euler.setFromQuaternion(scratch.current.rotation, 'YXZ');
     const desiredYaw = state.dragging ? state.yaw : (latest.current.back ? Math.PI : 0) + state.hover;
     const yawError = Math.atan2(Math.sin(desiredYaw - scratch.current.euler.y), Math.cos(desiredYaw - scratch.current.euler.y));
     const angular = body.angvel();
     // A torsional spring in the swivel lets either face settle toward the viewer.
-    if (Math.abs(yawError) > .003 || Math.abs(angular.y) > .006) body.applyTorqueImpulse({ x: -angular.x * .018 * STEP, y: (yawError * 1.8 - angular.y * .55) * STEP, z: 0 }, true);
+    if (Math.abs(yawError) > .003 || Math.abs(angular.y) > .006) body.applyTorqueImpulse({ x: -angular.x * .018 * STEP, y: (yawError * SWIVEL_STIFFNESS - angular.y * SWIVEL_DAMPING) * STEP, z: 0 }, true);
     if (state.dragging) {
       scratch.current.worldGrab.copy(scratch.current.grab).applyQuaternion(scratch.current.rotation).add(body.translation());
       const linear = body.linvel();
       // Damping includes the velocity of the grabbed point, not just its centre.
       scratch.current.velocity.set(angular.x, angular.y, angular.z).cross(scratch.current.point.copy(scratch.current.worldGrab).sub(body.translation())).add(linear);
-      scratch.current.force.copy(scratch.current.target).sub(scratch.current.worldGrab).multiplyScalar(34).addScaledVector(scratch.current.velocity, -7).clampLength(0, 32).multiplyScalar(STEP);
+      scratch.current.force.copy(scratch.current.target).sub(scratch.current.worldGrab).multiplyScalar(GRAB_STIFFNESS).addScaledVector(scratch.current.velocity, -GRAB_DAMPING).clampLength(0, 48).multiplyScalar(STEP);
       body.applyImpulseAtPoint(scratch.current.force, scratch.current.worldGrab, true);
     }
   });
@@ -206,7 +243,7 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
     const time = timing.current; time.elapsed += delta; time.report += delta;
     if (time.report > .15 && props.root.current) {
       const position = card.current.translation(), velocity = card.current.linvel(), angular = card.current.angvel();
-      Object.assign(props.root.current.dataset, { badgeX: position.x.toFixed(3), badgeY: position.y.toFixed(3), badgeYaw: scratch.current.euler.y.toFixed(3), badgeSpeed: Math.hypot(velocity.x, velocity.y, velocity.z, angular.x, angular.y, angular.z).toFixed(3), badgeDragging: String(interaction.current.dragging) });
+      Object.assign(props.root.current.dataset, { badgeX: position.x.toFixed(3), badgeY: position.y.toFixed(3), badgeYaw: scratch.current.euler.y.toFixed(3), badgeRoll: scratch.current.euler.z.toFixed(3), badgeSpeed: Math.hypot(velocity.x, velocity.y, velocity.z, angular.x, angular.y, angular.z).toFixed(3), badgeDragging: String(interaction.current.dragging), badgeIntro: intro.current.applied ? 'applied' : intro.current.cancelled ? 'cancelled' : 'waiting' });
       time.report = 0;
     }
     // Switch to the static badge after sustained unusable frame times, not a
@@ -214,13 +251,15 @@ function Suspension({ assets, ...props }: Props & { assets: BadgeAssets }) {
     if (time.elapsed > 4 && delta < .5) { time.slow = delta > .12 ? time.slow + delta : Math.max(0, time.slow - delta * 2); if (time.slow > 10) props.onError(); }
   });
 
+  // Keep gravity solving the final small displacement instead of sleeping off-centre.
+  // The whole simulation still pauses when the hero leaves the viewport.
   return <group>
     <RigidBody ref={fixed} type="fixed" position={[0, ANCHOR_Y, 0]} colliders={false} />
-    <RigidBody ref={a} position={[0.015, ANCHOR_Y - SEGMENT * 1, 0]} colliders={false} linearDamping={3} angularDamping={3} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
-    <RigidBody ref={b} position={[0.03, ANCHOR_Y - SEGMENT * 2, 0]} colliders={false} linearDamping={3} angularDamping={3} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
-    <RigidBody ref={c} position={[0.045, ANCHOR_Y - SEGMENT * 3, 0]} colliders={false} linearDamping={3} angularDamping={3} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
+    <RigidBody ref={a} position={[0.015, ANCHOR_Y - SEGMENT * 1, 0]} colliders={false} linearDamping={2.4} angularDamping={3} canSleep={false} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
+    <RigidBody ref={b} position={[0.03, ANCHOR_Y - SEGMENT * 2, 0]} colliders={false} linearDamping={2.4} angularDamping={3} canSleep={false} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
+    <RigidBody ref={c} position={[0.045, ANCHOR_Y - SEGMENT * 3, 0]} colliders={false} linearDamping={2.4} angularDamping={3} canSleep={false} enabledTranslations={[true, true, false]} enabledRotations={[false, false, false]}><BallCollider args={[.025]} mass={.025} collisionGroups={0} /></RigidBody>
     <mesh geometry={ribbon} frustumCulled={false}><meshStandardMaterial map={assets.strapMap} side={DoubleSide} roughness={.98} metalness={.05} /></mesh>
-    <RigidBody ref={card} position={[.045, REST_Y, 0]} rotation={[.015, -.12, -.025]} colliders={false} linearDamping={1.7} angularDamping={2.4} enabledTranslations={[true, true, false]} additionalSolverIterations={8}>
+    <RigidBody ref={card} position={[.045, REST_Y, 0]} rotation={[.015, -.12, -.025]} colliders={false} linearDamping={1.2} angularDamping={1.2} canSleep={false} enabledTranslations={[true, true, false]} additionalSolverIterations={8}>
       <CuboidCollider args={[CARD.width / 2, CARD.height / 2, .04]} mass={.5} restitution={.1} friction={.8} />
       <group ref={visual}>
         <mesh geometry={assets.edge}><meshStandardMaterial color="#85828d" metalness={.55} roughness={.38} /></mesh>

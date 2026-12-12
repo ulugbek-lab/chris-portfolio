@@ -9,6 +9,7 @@ export function liveConfig(locale: Locale): LiveConnectConfig {
   return {
     responseModalities: [Modality.AUDIO],
     maxOutputTokens: 1024,
+    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } },
     systemInstruction: portfolioInstruction(locale),
     inputAudioTranscription: {},
     outputAudioTranscription: {},

@@ -14,7 +14,7 @@ const settle=async badge=>{await badge.page().waitForFunction(()=>{
 },{},{timeout:22000});};
 async function checkLayout(page,width){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- const badge=await page.locator('[data-hanging-badge]').boundingBox(),strip=await page.locator('[data-hero-ai-strip]').boundingBox();assert(strip.y>=badge.y+badge.height);
+ const badge=await page.locator('[data-hanging-badge]').boundingBox();
  if(width===1440){const heading=await page.locator('#hero-title').boundingBox();assert(badge.x>heading.x+heading.width);}
 }
 try {
@@ -60,8 +60,7 @@ for(const locale of ['en','ko']) for(const width of [1440,768,390]){
   for(let i=1;i<=12;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:sx,y:sy-i*12}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(400);assert(await page.evaluate(()=>scrollY)>before+25,'normal vertical swipe over canvas scrolls page');scroll=true;await cdp.detach();
  }
- const strip=page.locator('[data-hero-ai-strip]');await strip.getByRole('button',{name:m.hero.talk,exact:true}).click();await page.getByRole('dialog').waitFor();assert.equal(await page.locator('dialog:modal').count(),1);await page.keyboard.press('Escape');
- for(const topic of ['about','projects','experience']){await strip.getByRole('button',{name:m.hero.ai.topics[topic],exact:true}).click();await page.getByRole('dialog').getByText(m.askChris.suggestions[topic],{exact:true}).waitFor();await page.keyboard.press('Escape');}
+ const strip=page.locator('[data-yuki-text]');await strip.getByRole('button',{name:m.hero.talk,exact:true}).click();await page.getByRole('dialog').waitFor();assert.equal(await page.locator('dialog:modal').count(),1);await page.keyboard.press('Escape');
  assert.deepEqual(await page.evaluate(()=>[window.__mic,window.__tokens]),[0,0]);
  const shifts=await page.evaluate(()=>window.__shifts);assert(shifts<.03,`layout shift ${shifts}`);
  await page.locator('header').getByRole('link',{name:locale==='en'?m.nav.switchKo:m.nav.switchEn,exact:true}).click();await page.waitForURL(`**/${locale==='en'?'ko':'en'}**`);
